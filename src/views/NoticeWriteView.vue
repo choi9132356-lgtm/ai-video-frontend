@@ -23,13 +23,18 @@
           <input type="text" v-model="form.title" placeholder="공지사항 제목을 입력하세요" required maxlength="200" />
         </div>
 
-        <!-- 이미지 URL -->
+        <!-- 이미지 업로드 -->
         <div class="form-group">
-          <label>이미지 URL (선택)</label>
-          <input type="text" v-model="form.imageUrl" placeholder="https://example.com/image.png" />
+          <label>이미지 (선택)</label>
+          <div class="file-upload-area">
+            <input type="file" accept="image/*" @change="handleImageUpload" ref="fileInput" id="notice-image-input" />
+            <label for="notice-image-input" class="file-upload-label">
+              {{ uploadingImage ? '업로드 중...' : '📷 이미지 선택' }}
+            </label>
+          </div>
           <div v-if="form.imageUrl" class="image-preview">
-            <img :src="form.imageUrl" alt="미리보기" @error="imageError = true" />
-            <p v-if="imageError" class="error-text">이미지를 불러올 수 없습니다.</p>
+            <img :src="form.imageUrl" alt="미리보기" />
+            <button type="button" class="remove-image-btn" @click="removeImage">✕ 삭제</button>
           </div>
         </div>
 
@@ -74,7 +79,7 @@ export default {
         pinned: false
       },
       submitting: false,
-      imageError: false
+      uploadingImage: false
     }
   },
   mounted() {
@@ -128,6 +133,35 @@ export default {
       } finally {
         this.submitting = false;
       }
+    },
+    async handleImageUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      this.uploadingImage = true;
+      try {
+        const formData = new FormData();
+        formData.append('file', file);
+
+        const res = await fetch('/api/notices/upload-image', {
+          method: 'POST',
+          body: formData
+        });
+
+        if (!res.ok) throw new Error('업로드 실패');
+        const data = await res.json();
+        this.form.imageUrl = data.imageUrl;
+      } catch (err) {
+        alert('이미지 업로드에 실패했습니다.');
+      } finally {
+        this.uploadingImage = false;
+      }
+    },
+    removeImage() {
+      this.form.imageUrl = '';
+      if (this.$refs.fileInput) {
+        this.$refs.fileInput.value = '';
+      }
     }
   }
 }
@@ -157,7 +191,14 @@ h1 { font-size: 24px; color: #fff; margin-bottom: 30px; }
 
 .image-preview { margin-top: 10px; border-radius: 10px; overflow: hidden; }
 .image-preview img { max-width: 100%; max-height: 200px; object-fit: cover; border-radius: 10px; }
-.error-text { color: #ff4e50; font-size: 12px; margin-top: 4px; }
+.image-preview { position: relative; display: inline-block; }
+.remove-image-btn { position: absolute; top: 8px; right: 8px; background: rgba(255,0,0,0.8); color: #fff; border: none; border-radius: 50%; width: 28px; height: 28px; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.remove-image-btn:hover { background: rgba(255,0,0,1); }
+
+.file-upload-area { position: relative; }
+.file-upload-area input[type="file"] { position: absolute; width: 0; height: 0; opacity: 0; }
+.file-upload-label { display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; background: rgba(255,255,255,0.06); border: 1px dashed rgba(255,255,255,0.25); border-radius: 10px; color: #9aa4b7; font-size: 14px; cursor: pointer; transition: all 0.2s; }
+.file-upload-label:hover { background: rgba(255,255,255,0.1); border-color: #667eea; color: #fff; }
 
 .checkbox-group { flex-direction: row; }
 .checkbox-label { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #d1d5db; cursor: pointer; }
