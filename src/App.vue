@@ -38,6 +38,28 @@
 
     <router-view></router-view>
 
+    <!-- 접속 시 자동 팝업 -->
+    <div v-if="showPopup" class="popup-overlay" @click.self="closePopup">
+      <div class="popup-box">
+        <button class="popup-close-btn" @click="closePopup">&times;</button>
+        <div class="popup-image">
+          <img src="/popup-banner.png" alt="이벤트" />
+        </div>
+        <div class="popup-text">
+          <h3>🎬 홈페이지 오픈 기념 할인!</h3>
+          <p>홈페이지를 통해 주문하시면 <strong>10,000원 할인!</strong><br>지금 바로 주문하고 혜택 받으세요.</p>
+          <router-link to="/order" class="popup-cta" @click="closePopup">지금 주문하기 🚀</router-link>
+        </div>
+        <div class="popup-footer">
+          <label class="popup-today-check">
+            <input type="checkbox" v-model="dontShowToday" />
+            오늘 하루 안 보기
+          </label>
+          <button class="popup-close-text" @click="closePopup">닫기</button>
+        </div>
+      </div>
+    </div>
+
     <div v-if="$route.path === '/'" class="main-content-wrapper">
       <section class="hero">
         <h1>상상하는 모든 스토리를<br><span>AI 영상</span>으로 만드세요</h1>
@@ -111,11 +133,14 @@
           isLoggedIn: false,
           loginUserName: '',
           userRole: '',
-          isMenuOpen: false
+          isMenuOpen: false,
+          showPopup: false,
+          dontShowToday: false
         }
       },
       mounted() {
         this.checkLoginStatus();
+        this.checkPopup();
       },
       watch: {
         $route() {
@@ -124,6 +149,21 @@
         }
       },
       methods: {
+        checkPopup() {
+          const today = new Date().toISOString().slice(0, 10); // 'YYYY-MM-DD'
+          const hideUntil = localStorage.getItem('popupHideDate');
+          // 메인 페이지일 때만 팝업 표시
+          if (this.$route.path === '/' && hideUntil !== today) {
+            this.showPopup = true;
+          }
+        },
+        closePopup() {
+          if (this.dontShowToday) {
+            const today = new Date().toISOString().slice(0, 10);
+            localStorage.setItem('popupHideDate', today);
+          }
+          this.showPopup = false;
+        },
         checkLoginStatus() {
           const name = sessionStorage.getItem('userName');
           const role = sessionStorage.getItem('userRole');
@@ -248,4 +288,29 @@
   .card-length { font-size: 13px; font-weight: 600; color: #9aa4b7; background: rgba(255,255,255,0.06); padding: 4px 10px; border-radius: 20px; }
   .logo-link { text-decoration: none; color: inherit; }
   .user-welcome { color: #ffffff; font-size: 14px; font-weight: 600; margin-right: 10px; }
+
+  /* ===== 팝업 스타일 ===== */
+  .popup-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: flex; justify-content: center; align-items: center; z-index: 9999; backdrop-filter: blur(4px); }
+  .popup-box { background: #1a2236; border-radius: 20px; max-width: 420px; width: 90%; overflow: hidden; position: relative; box-shadow: 0 20px 60px rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.1); animation: popupIn 0.3s ease; }
+  @keyframes popupIn { from { opacity: 0; transform: scale(0.9) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+  .popup-close-btn { position: absolute; top: 12px; right: 14px; background: rgba(0,0,0,0.5); border: none; color: #fff; font-size: 24px; cursor: pointer; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 1; transition: background 0.2s; }
+  .popup-close-btn:hover { background: rgba(255,78,80,0.8); }
+  .popup-image { width: 100%; }
+  .popup-image img { width: 100%; height: 220px; object-fit: cover; display: block; }
+  .popup-text { padding: 24px 24px 16px 24px; text-align: center; }
+  .popup-text h3 { font-size: 20px; margin: 0 0 10px 0; color: #fff; }
+  .popup-text p { font-size: 14px; color: #9aa4b7; line-height: 1.6; margin: 0 0 16px 0; }
+  .popup-cta { display: inline-block; text-decoration: none; padding: 10px 24px; background: linear-gradient(45deg, #ff4e50, #f9d423); color: #000; font-size: 14px; font-weight: bold; border-radius: 50px; transition: transform 0.2s; }
+  .popup-cta:hover { transform: scale(1.05); }
+  .popup-footer { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; border-top: 1px solid rgba(255,255,255,0.08); background: rgba(0,0,0,0.2); }
+  .popup-today-check { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #717f96; cursor: pointer; }
+  .popup-today-check input[type="checkbox"] { accent-color: #667eea; width: 14px; height: 14px; cursor: pointer; }
+  .popup-close-text { background: none; border: none; color: #717f96; font-size: 13px; cursor: pointer; transition: color 0.2s; }
+  .popup-close-text:hover { color: #fff; }
+
+  @media (max-width: 768px) {
+    .popup-box { max-width: 340px; }
+    .popup-image img { height: 180px; }
+    .popup-text h3 { font-size: 18px; }
+  }
 </style>
