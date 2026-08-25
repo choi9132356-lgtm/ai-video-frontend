@@ -17,6 +17,7 @@
         <router-link to="/showcase" class="nav-menu-item">샘플 쇼케이스 ✨</router-link>
         <router-link to="/process" class="nav-menu-item">제작 과정 🗺️</router-link>
         <router-link to="/gallery" class="nav-menu-item">작업 갤러리 🖼️</router-link>
+        <router-link to="/notices" class="nav-menu-item">공지사항 📢</router-link>
 
         <router-link to="/my-orders" class="nav-menu-item">내 주문 내역 📥</router-link>
         <router-link v-if="isLoggedIn && userRole === 'ADMIN'" to="/admin" class="nav-menu-item admin-menu-item">ERP 관리자 🛠️</router-link>
@@ -39,16 +40,16 @@
     <router-view></router-view>
 
     <!-- 접속 시 자동 팝업 -->
-    <div v-if="showPopup" class="popup-overlay" @click.self="closePopup">
+    <div v-if="showPopup && popupNotice" class="popup-overlay" @click.self="closePopup">
       <div class="popup-box">
         <button class="popup-close-btn" @click="closePopup">&times;</button>
-        <div class="popup-image">
-          <img src="/popup-banner.png" alt="이벤트" />
+        <div class="popup-image" v-if="popupNotice.imageUrl">
+          <img :src="popupNotice.imageUrl" :alt="popupNotice.title" />
         </div>
         <div class="popup-text">
-          <h3>🎬 홈페이지 오픈 기념 할인!</h3>
-          <p>홈페이지를 통해 주문하시면 <strong>10,000원 할인!</strong><br>지금 바로 주문하고 혜택 받으세요.</p>
-          <router-link to="/order" class="popup-cta" @click="closePopup">지금 주문하기 🚀</router-link>
+          <h3>{{ popupNotice.title }}</h3>
+          <p v-html="popupNotice.content.replace(/\n/g, '<br>').substring(0, 150)"></p>
+          <router-link :to="'/notices/' + popupNotice.id" class="popup-cta" @click="closePopup">자세히 보기 →</router-link>
         </div>
         <div class="popup-footer">
           <label class="popup-today-check">
@@ -135,7 +136,8 @@
           userRole: '',
           isMenuOpen: false,
           showPopup: false,
-          dontShowToday: false
+          dontShowToday: false,
+          popupNotice: null
         }
       },
       mounted() {
@@ -149,12 +151,24 @@
         }
       },
       methods: {
-        checkPopup() {
+        async checkPopup() {
           const today = new Date().toISOString().slice(0, 10); // 'YYYY-MM-DD'
           const hideUntil = localStorage.getItem('popupHideDate');
           // 메인 페이지일 때만 팝업 표시
           if (this.$route.path === '/' && hideUntil !== today) {
-            this.showPopup = true;
+            try {
+              const res = await fetch('/api/notices');
+              const notices = await res.json();
+              // 고정(pinned)된 공지 중 최신 1건만 팝업으로 사용
+              // (백엔드가 pinned DESC + inputDt DESC 정렬이므로 첫 번째가 최신)
+              const pinned = notices.find(n => n.pinned === true);
+              if (pinned) {
+                this.popupNotice = pinned;
+                this.showPopup = true;
+              }
+            } catch (e) {
+              console.error('팝업 공지 로딩 실패:', e);
+            }
           }
         },
         closePopup() {

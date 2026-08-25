@@ -1,0 +1,176 @@
+<template>
+  <div class="notice-write-page">
+    <div class="notice-write-container">
+      <router-link to="/notices" class="back-link">← 목록으로</router-link>
+
+      <h1>{{ isEdit ? '📝 공지 수정' : '✍️ 새 공지 작성' }}</h1>
+
+      <form @submit.prevent="handleSubmit" class="write-form">
+        <!-- 카테고리 -->
+        <div class="form-group">
+          <label>카테고리</label>
+          <select v-model="form.category" required>
+            <option value="">선택하세요</option>
+            <option value="공지">공지</option>
+            <option value="이벤트">이벤트</option>
+            <option value="업데이트">업데이트</option>
+          </select>
+        </div>
+
+        <!-- 제목 -->
+        <div class="form-group">
+          <label>제목</label>
+          <input type="text" v-model="form.title" placeholder="공지사항 제목을 입력하세요" required maxlength="200" />
+        </div>
+
+        <!-- 이미지 URL -->
+        <div class="form-group">
+          <label>이미지 URL (선택)</label>
+          <input type="text" v-model="form.imageUrl" placeholder="https://example.com/image.png" />
+          <div v-if="form.imageUrl" class="image-preview">
+            <img :src="form.imageUrl" alt="미리보기" @error="imageError = true" />
+            <p v-if="imageError" class="error-text">이미지를 불러올 수 없습니다.</p>
+          </div>
+        </div>
+
+        <!-- 본문 -->
+        <div class="form-group">
+          <label>내용</label>
+          <textarea v-model="form.content" placeholder="공지사항 내용을 입력하세요..." rows="12" required></textarea>
+        </div>
+
+        <!-- 상단 고정 -->
+        <div class="form-group checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" v-model="form.pinned" />
+            📌 상단 고정
+          </label>
+        </div>
+
+        <!-- 제출 -->
+        <div class="form-actions">
+          <button type="submit" class="btn-submit" :disabled="submitting">
+            {{ submitting ? '저장 중...' : (isEdit ? '수정 완료' : '게시하기') }}
+          </button>
+          <router-link to="/notices" class="btn-cancel">취소</router-link>
+        </div>
+      </form>
+    </div>
+  </div>
+</template>
+
+<script>
+export default {
+  name: 'NoticeWriteView',
+  data() {
+    return {
+      isEdit: false,
+      editId: null,
+      form: {
+        category: '',
+        title: '',
+        content: '',
+        imageUrl: '',
+        pinned: false
+      },
+      submitting: false,
+      imageError: false
+    }
+  },
+  mounted() {
+    // 관리자 체크
+    if (sessionStorage.getItem('userRole') !== 'ADMIN') {
+      alert('관리자만 접근 가능합니다.');
+      this.$router.push('/notices');
+      return;
+    }
+    // 수정 모드 확인
+    const editId = this.$route.query.edit;
+    if (editId) {
+      this.isEdit = true;
+      this.editId = editId;
+      this.loadNotice(editId);
+    }
+  },
+  methods: {
+    async loadNotice(id) {
+      try {
+        const res = await fetch('/api/notices/' + id);
+        const data = await res.json();
+        this.form.category = data.category;
+        this.form.title = data.title;
+        this.form.content = data.content;
+        this.form.imageUrl = data.imageUrl || '';
+        this.form.pinned = data.pinned;
+      } catch (e) {
+        alert('공지사항을 불러올 수 없습니다.');
+        this.$router.push('/notices');
+      }
+    },
+    async handleSubmit() {
+      this.submitting = true;
+      try {
+        const url = this.isEdit ? '/api/notices/' + this.editId : '/api/notices';
+        const method = this.isEdit ? 'PUT' : 'POST';
+
+        const res = await fetch(url, {
+          method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(this.form)
+        });
+
+        if (!res.ok) throw new Error('저장 실패');
+
+        alert(this.isEdit ? '수정되었습니다!' : '게시되었습니다!');
+        this.$router.push('/notices');
+      } catch (e) {
+        alert('저장에 실패했습니다. 다시 시도해주세요.');
+      } finally {
+        this.submitting = false;
+      }
+    }
+  }
+}
+</script>
+
+<style scoped>
+.notice-write-page { padding: 40px 20px 80px; min-height: 80vh; }
+.notice-write-container { max-width: 700px; margin: 0 auto; }
+
+.back-link { display: inline-block; text-decoration: none; color: #9aa4b7; font-size: 14px; margin-bottom: 24px; transition: color 0.2s; }
+.back-link:hover { color: #fff; }
+
+h1 { font-size: 24px; color: #fff; margin-bottom: 30px; }
+
+.write-form { display: flex; flex-direction: column; gap: 24px; }
+
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+.form-group label { font-size: 14px; color: #9aa4b7; font-weight: 600; }
+.form-group input,
+.form-group select,
+.form-group textarea { padding: 12px 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; color: #fff; font-size: 14px; transition: border-color 0.2s; outline: none; }
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: #667eea; }
+.form-group select { cursor: pointer; }
+.form-group textarea { resize: vertical; min-height: 200px; font-family: inherit; line-height: 1.6; }
+
+.image-preview { margin-top: 10px; border-radius: 10px; overflow: hidden; }
+.image-preview img { max-width: 100%; max-height: 200px; object-fit: cover; border-radius: 10px; }
+.error-text { color: #ff4e50; font-size: 12px; margin-top: 4px; }
+
+.checkbox-group { flex-direction: row; }
+.checkbox-label { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #d1d5db; cursor: pointer; }
+.checkbox-label input { accent-color: #667eea; width: 16px; height: 16px; }
+
+.form-actions { display: flex; gap: 12px; margin-top: 10px; }
+.btn-submit { padding: 12px 28px; background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; transition: transform 0.2s; }
+.btn-submit:hover:not(:disabled) { transform: scale(1.02); }
+.btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-cancel { display: flex; align-items: center; text-decoration: none; padding: 12px 24px; background: rgba(255,255,255,0.06); color: #9aa4b7; border-radius: 10px; font-size: 14px; transition: background 0.2s; }
+.btn-cancel:hover { background: rgba(255,255,255,0.1); }
+
+@media (max-width: 768px) {
+  h1 { font-size: 20px; }
+}
+</style>

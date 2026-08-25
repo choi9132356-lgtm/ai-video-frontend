@@ -56,6 +56,21 @@ const router = createRouter({
       path: '/test',
       name: 'dev-test',
       component: () => import('../views/DevTestView.vue')
+    },
+    {
+      path: '/notices',
+      name: 'notices',
+      component: () => import('../views/NoticeListView.vue')
+    },
+    {
+      path: '/notices/write',
+      name: 'notice-write',
+      component: () => import('../views/NoticeWriteView.vue')
+    },
+    {
+      path: '/notices/:id',
+      name: 'notice-detail',
+      component: () => import('../views/NoticeDetailView.vue')
     }
     // 🚨 맨 밑에 중복되어 충돌을 일으키던 '/admin' (AdminDashboard) 경로는 깔끔하게 삭제했습니다!
   ]
