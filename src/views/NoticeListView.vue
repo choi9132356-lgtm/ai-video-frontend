@@ -59,7 +59,7 @@ export default {
   methods: {
     async fetchNotices() {
       try {
-        let url = '/api/notices';
+        let url = `${import.meta.env.VITE_API_BASE_URL}/api/notices`;
         if (this.selectedCategory) {
           url += '?category=' + encodeURIComponent(this.selectedCategory);
         }

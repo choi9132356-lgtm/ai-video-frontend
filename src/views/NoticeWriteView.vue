@@ -33,7 +33,7 @@
             </label>
           </div>
           <div v-if="form.imageUrl" class="image-preview">
-            <img :src="form.imageUrl" alt="미리보기" />
+            <img :src="getFullImageUrl(form.imageUrl)" alt="미리보기" />
             <button type="button" class="remove-image-btn" @click="removeImage">✕ 삭제</button>
           </div>
         </div>
@@ -48,7 +48,7 @@
         <div class="form-group checkbox-group">
           <label class="checkbox-label">
             <input type="checkbox" v-model="form.pinned" />
-            📌 상단 고정
+            📌 상단 고정 (홈페이지 팝업에 표시됨)
           </label>
         </div>
 
@@ -83,13 +83,11 @@ export default {
     }
   },
   mounted() {
-    // 관리자 체크
     if (sessionStorage.getItem('userRole') !== 'ADMIN') {
       alert('관리자만 접근 가능합니다.');
       this.$router.push('/notices');
       return;
     }
-    // 수정 모드 확인
     const editId = this.$route.query.edit;
     if (editId) {
       this.isEdit = true;
@@ -98,9 +96,14 @@ export default {
     }
   },
   methods: {
+    getFullImageUrl(url) {
+      if (!url) return '';
+      if (url.startsWith('http')) return url;
+      return `${import.meta.env.VITE_API_BASE_URL}${url}`;
+    },
     async loadNotice(id) {
       try {
-        const res = await fetch('/api/notices/' + id);
+        const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/notices/${id}`);
         const data = await res.json();
         this.form.category = data.category;
         this.form.title = data.title;
@@ -115,7 +118,8 @@ export default {
     async handleSubmit() {
       this.submitting = true;
       try {
-        const url = this.isEdit ? '/api/notices/' + this.editId : '/api/notices';
+        const baseUrl = import.meta.env.VITE_API_BASE_URL;
+        const url = this.isEdit ? `${baseUrl}/api/notices/${this.editId}` : `${baseUrl}/api/notices`;
         const method = this.isEdit ? 'PUT' : 'POST';
 
         const res = await fetch(url, {
@@ -143,7 +147,7 @@ export default {
         const formData = new FormData();
         formData.append('file', file);
 
-        const res = await fetch('/api/notices/upload-image', {
+        const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/notices/upload-image`, {
           method: 'POST',
           body: formData
         });
@@ -189,9 +193,8 @@ h1 { font-size: 24px; color: #fff; margin-bottom: 30px; }
 .form-group select { cursor: pointer; }
 .form-group textarea { resize: vertical; min-height: 200px; font-family: inherit; line-height: 1.6; }
 
-.image-preview { margin-top: 10px; border-radius: 10px; overflow: hidden; }
+.image-preview { margin-top: 10px; border-radius: 10px; overflow: hidden; position: relative; display: inline-block; }
 .image-preview img { max-width: 100%; max-height: 200px; object-fit: cover; border-radius: 10px; }
-.image-preview { position: relative; display: inline-block; }
 .remove-image-btn { position: absolute; top: 8px; right: 8px; background: rgba(255,0,0,0.8); color: #fff; border: none; border-radius: 50%; width: 28px; height: 28px; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 .remove-image-btn:hover { background: rgba(255,0,0,1); }
 

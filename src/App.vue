@@ -157,7 +157,7 @@
           // 메인 페이지일 때만 팝업 표시
           if (this.$route.path === '/' && hideUntil !== today) {
             try {
-              const res = await fetch('/api/notices');
+              const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/notices`);
               const notices = await res.json();
               // 고정(pinned)된 공지 중 최신 1건만 팝업으로 사용
               // (백엔드가 pinned DESC + inputDt DESC 정렬이므로 첫 번째가 최신)

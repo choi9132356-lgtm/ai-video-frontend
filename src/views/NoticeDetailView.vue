@@ -59,7 +59,7 @@ export default {
     async fetchNotice() {
       try {
         const id = this.$route.params.id;
-        const res = await fetch('/api/notices/' + id);
+        const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/notices/${id}`);
         if (!res.ok) throw new Error('Not found');
         this.notice = await res.json();
       } catch (e) {
@@ -70,7 +70,7 @@ export default {
     async handleDelete() {
       if (!confirm('정말 삭제하시겠습니까?')) return;
       try {
-        await fetch('/api/notices/' + this.notice.id, { method: 'DELETE' });
+        await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/notices/${this.notice.id}`, { method: 'DELETE' });
         alert('삭제되었습니다.');
         this.$router.push('/notices');
       } catch (e) {
