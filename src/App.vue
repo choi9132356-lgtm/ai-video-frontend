@@ -47,8 +47,6 @@
           <img :src="getFullImageUrl(popupNotice.imageUrl)" :alt="popupNotice.title" />
         </div>
         <div class="popup-text">
-          <h3>{{ popupNotice.title }}</h3>
-          <p v-html="popupNotice.content.replace(/\n/g, '<br>').substring(0, 150)"></p>
           <router-link :to="'/notices/' + popupNotice.id" class="popup-cta" @click="closePopup">자세히 보기 →</router-link>
         </div>
         <div class="popup-footer">
