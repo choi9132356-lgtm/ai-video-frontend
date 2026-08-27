@@ -18,7 +18,7 @@
 
       <!-- 이미지 -->
       <div v-if="notice.imageUrl" class="detail-image">
-        <img :src="notice.imageUrl" :alt="notice.title" />
+        <img :src="getFullImageUrl(notice.imageUrl)" :alt="notice.title" />
       </div>
 
       <!-- 본문 -->
@@ -56,6 +56,11 @@ export default {
     this.fetchNotice();
   },
   methods: {
+    getFullImageUrl(url) {
+      if (!url) return '';
+      if (url.startsWith('http')) return url;
+      return `${import.meta.env.VITE_API_BASE_URL}${url}`;
+    },
     async fetchNotice() {
       try {
         const id = this.$route.params.id;

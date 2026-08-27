@@ -44,7 +44,7 @@
       <div class="popup-box">
         <button class="popup-close-btn" @click="closePopup">&times;</button>
         <div class="popup-image" v-if="popupNotice.imageUrl">
-          <img :src="popupNotice.imageUrl" :alt="popupNotice.title" />
+          <img :src="getFullImageUrl(popupNotice.imageUrl)" :alt="popupNotice.title" />
         </div>
         <div class="popup-text">
           <h3>{{ popupNotice.title }}</h3>
@@ -170,6 +170,11 @@
               console.error('팝업 공지 로딩 실패:', e);
             }
           }
+        },
+        getFullImageUrl(url) {
+          if (!url) return '';
+          if (url.startsWith('http')) return url;
+          return `${import.meta.env.VITE_API_BASE_URL}${url}`;
         },
         closePopup() {
           if (this.dontShowToday) {
