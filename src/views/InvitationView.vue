@@ -21,8 +21,15 @@ function move(step) {
 
 <template>
   <main class="invitation-page">
-    <h1>모바일 청첩장</h1>
-    <p>결혼 소식을 하객에게 전할 모바일 청첩장을 제작해 드립니다. 청첩장만 따로 주문할 수 있어요.</p>
+    <h1>디즈니 모바일 청첩장</h1>
+    <p class="invitation-intro">
+      신랑·신부의 사진을 바탕으로 표정과 분위기를 살린 디즈니 스타일 캐릭터를 만들어요.
+      두 사람이 주인공인 맞춤 애니메이션을 청첩장에 담아, 하객에게 결혼 소식을 영상으로 전할 수 있어요.
+    </p>
+    <p class="invitation-intro">
+      하객은 링크 하나로 초대 영상과 웨딩 사진을 보고, 예식 날짜와 장소, 오시는 길을 확인할 수 있어요.
+      청첩장만 따로 주문할 수 있습니다.
+    </p>
     <p class="price">10,000원</p>
     <div class="actions">
       <a
@@ -67,6 +74,20 @@ function move(step) {
           <source src="/invitation/animation-preview.mp4" type="video/mp4" />
           <a href="/invitation/animation-preview.mp4">청첩장 애니메이션 열기</a>
         </video>
+        <div class="scroll-preview">
+          <h3>실제 청첩장 둘러보기</h3>
+          <video
+            class="invitation-video scroll-video"
+            aria-label="실제 모바일 청첩장 스크롤 영상"
+            controls
+            playsinline
+            preload="none"
+            poster="/invitation/scroll-poster.jpg"
+          >
+            <source src="/invitation/scroll-preview.mp4" type="video/mp4" />
+            <a href="/invitation/scroll-preview.mp4">청첩장 둘러보기 영상 열기</a>
+          </video>
+        </div>
       </section>
     </div>
   </main>
@@ -89,6 +110,11 @@ p {
   line-height: 1.7;
   margin: 0 0 1.75rem;
   word-break: keep-all;
+}
+
+.invitation-intro {
+  max-width: 39rem;
+  margin-inline: auto;
 }
 
 .price {
@@ -136,6 +162,23 @@ p {
   aspect-ratio: 16 / 9;
   border-radius: 10px;
   background: #111;
+}
+
+.scroll-preview {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--studio-border);
+}
+
+.scroll-preview h3 {
+  margin: 0 0 0.85rem;
+}
+
+.scroll-video {
+  width: min(100%, 13rem);
+  aspect-ratio: 90 / 193;
+  object-fit: contain;
+  margin-inline: auto;
 }
 
 @media (max-width: 700px) {

@@ -16,7 +16,7 @@
         <!-- 🎯 [신규 추가] 누구나 언제든 예제 영상을 볼 수 있도록 첫 번째 메뉴로 쇼케이스 링크 배치 -->
         <router-link to="/showcase" class="nav-menu-item">영상 샘플</router-link>
         <router-link to="/production-samples" class="nav-menu-item">제작 샘플</router-link>
-        <router-link to="/invitation" class="nav-menu-item">모바일 청첩장</router-link>
+        <router-link to="/invitation" class="nav-menu-item">디즈니 모바일 청첩장</router-link>
         <router-link to="/process" class="nav-menu-item">제작 과정</router-link>
         <router-link to="/gallery" class="nav-menu-item">갤러리</router-link>
         <router-link to="/notices" class="nav-menu-item">공지사항</router-link>

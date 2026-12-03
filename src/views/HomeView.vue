@@ -71,8 +71,9 @@ function move(step) {
 
     <section class="studio-section invitation-feature">
       <div>
-        <h2>모바일 청첩장</h2>
-        <p>결혼 소식을 링크 하나로 전하세요. 청첩장 단독 주문 10,000원</p>
+        <h2>디즈니 모바일 청첩장</h2>
+        <p>신랑·신부의 사진을 바탕으로 두 사람을 닮은 디즈니 스타일 캐릭터를 만들어요. 두 사람이 주인공인 맞춤 애니메이션과 예식 안내를 청첩장 링크 하나에 담아 하객에게 전할 수 있어요.</p>
+        <p class="invitation-price">청첩장 단독 주문 10,000원</p>
         <RouterLink class="studio-button" to="/invitation">청첩장 보기 ↗</RouterLink>
       </div>
       <RouterLink class="invitation-cover" to="/invitation">
@@ -126,6 +127,8 @@ function move(step) {
 .style-tile:hover { border-color: #b76e80; }
 .invitation-feature { display: grid; grid-template-columns: 1fr minmax(160px, 28%); align-items: center; gap: clamp(20px, 5vw, 64px); padding: clamp(24px, 5vw, 60px); border-radius: 16px; background: #f8e0df; color: #502e38; }
 .invitation-feature h2, .invitation-feature p { margin: 0; }
+.invitation-feature h2 { margin-bottom: 12px; }
+.invitation-feature .invitation-price { margin-top: 12px; font-weight: 750; }
 .invitation-feature .studio-button { margin-top: 16px; background: #8f3e55; color: white; border-color: #8f3e55; }
 .invitation-cover { display: block; width: min(100%, 240px); justify-self: center; }
 .invitation-cover img { display: block; width: 100%; height: auto; border-radius: 12px; }
