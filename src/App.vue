@@ -3,7 +3,7 @@
 
     <header>
       <router-link to="/" class="logo-link">
-        <div class="logo">🎬 Movie Day Studio</div>
+        <div class="logo">Movie Day Studio</div>
       </router-link>
 
       <!-- 모바일 햄버거 버튼 (좁은 화면에서만 표시) -->
@@ -14,12 +14,14 @@
 
       <div class="nav-buttons" :class="{ 'is-open': isMenuOpen }" @click="isMenuOpen = false">
         <!-- 🎯 [신규 추가] 누구나 언제든 예제 영상을 볼 수 있도록 첫 번째 메뉴로 쇼케이스 링크 배치 -->
-        <router-link to="/showcase" class="nav-menu-item">샘플 쇼케이스 ✨</router-link>
-        <router-link to="/process" class="nav-menu-item">제작 과정 🗺️</router-link>
-        <router-link to="/gallery" class="nav-menu-item">작업 갤러리 🖼️</router-link>
-        <router-link to="/notices" class="nav-menu-item">공지사항 📢</router-link>
+        <router-link to="/showcase" class="nav-menu-item">영상 샘플</router-link>
+        <router-link to="/production-samples" class="nav-menu-item">제작 샘플</router-link>
+        <router-link to="/invitation" class="nav-menu-item">모바일 청첩장</router-link>
+        <router-link to="/process" class="nav-menu-item">제작 과정</router-link>
+        <router-link to="/gallery" class="nav-menu-item">갤러리</router-link>
+        <router-link to="/notices" class="nav-menu-item">공지사항</router-link>
 
-        <router-link to="/my-orders" class="nav-menu-item">내 주문 내역 📥</router-link>
+        <router-link to="/my-orders" class="nav-menu-item">주문 내역</router-link>
         <router-link v-if="isLoggedIn && userRole === 'ADMIN'" to="/admin" class="nav-menu-item admin-menu-item">ERP 관리자 🛠️</router-link>
         <span class="nav-divider">|</span>
 
@@ -60,52 +62,7 @@
     </div>
 
     <div v-if="$route.path === '/'" class="main-content-wrapper">
-      <section class="hero">
-        <h1>상상하는 모든 스토리를<br><span>AI 영상</span>으로 만드세요</h1>
-        <p>몇 장의 사진과 소중한 이야기를 전해주시면, 세상에 하나뿐인 감성 영상으로 정성껏 만들어 드립니다.</p>
-
-        <router-link to="/order" class="btn-main">지금 제작하기 🚀</router-link>
-      </section>
-
-      <section class="services">
-        <h2>🔥 인기 제작 스타일</h2>
-        <div class="grid">
-
-          <router-link :to="{ path: '/order', query: { style: 'disney' } }" class="card-link-wrapper">
-            <div class="card">
-              <div class="card-image disney-bg"></div>
-              <div class="card-content">
-                <h3>디즈니 스타일</h3>
-                <p>우리 커플의 러브스토리를 마법 같은 디즈니 3D 애니메이션 감성으로 재탄생시킵니다. 결혼식을 더욱 특별하게 만들어보세요.</p>
-                <span class="btn-order">지금 주문하기 &rarr;</span>
-              </div>
-            </div>
-          </router-link>
-
-          <router-link :to="{ path: '/order', query: { style: 'ghibli' } }" class="card-link-wrapper">
-            <div class="card">
-              <div class="card-image ghibli-bg"></div>
-              <div class="card-content">
-                <h3>지브리 스타일</h3>
-                <p>특유의 따뜻하고 서정적인 수채화풍 지브리 감성 일러스트 비주얼. 내가 좋아하는 음악에 맞춰 감성 가득한 영상을 제작합니다.</p>
-                <span class="btn-order">지금 주문하기 &rarr;</span>
-              </div>
-            </div>
-          </router-link>
-
-          <router-link :to="{ path: '/order', query: { style: 'cinematic' } }" class="card-link-wrapper">
-            <div class="card">
-              <div class="card-image cinematic-bg"></div>
-              <div class="card-content">
-                <h3>시네마틱 실사 스타일</h3>
-                <p>영화 같은 시네마틱 색감과 실사 영상미로 특별한 순간을 담아냅니다. 드라마틱한 연출과 감동적인 스토리텔링으로 영상을 제작합니다.</p>
-                <span class="btn-order">지금 주문하기 &rarr;</span>
-              </div>
-            </div>
-          </router-link>
-
-        </div>
-      </section>
+      <HomeView />
 
       <footer>
         <div class="footer-content">
@@ -125,8 +82,10 @@
 </template>
 
 <script>
+  import HomeView from './views/HomeView.vue';
   export default {
       name: 'App',
+      components: { HomeView },
       data() {
         return {
           isLoggedIn: false,
@@ -210,12 +169,12 @@
 </script>
 
 <style>
-  body { font-family: 'Pretendard', -apple-system, sans-serif; margin: 0; padding: 0; background: linear-gradient(125deg, #0b0f19, #111827, #1b153a, #0b0f19); background-size: 400% 400%; animation: auroraBg 18s ease infinite; color: #ffffff; overflow-x: hidden; min-height: 100vh; display: flex; flex-direction: column; }
+  body { font-family: 'Pretendard', -apple-system, sans-serif; margin: 0; padding: 0; background: #101114; color: #ffffff; overflow-x: hidden; min-height: 100vh; display: flex; flex-direction: column; }
   #vue-root-container { display: flex; flex-direction: column; min-height: 100vh; width: 100%; }
   .main-content-wrapper { display: flex; flex-direction: column; flex: 1; }
   @keyframes auroraBg { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
   header { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; background-color: rgba(11, 15, 25, 0.7); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
-  header .logo { font-size: 24px; font-weight: bold; background: linear-gradient(45deg, #ff4e50, #f9d423); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  header .logo { font-size: 22px; font-weight: 750; letter-spacing: -0.045em; color: #fff6e9; white-space: nowrap; }
   header .nav-buttons { display: flex; align-items: center; }
   .nav-menu-item { color: #9aa4b7; text-decoration: none; font-size: 14px; font-weight: 600; margin-right: 20px; transition: color 0.3s; }
   .nav-menu-item:hover { color: #ffffff; }
@@ -229,30 +188,6 @@
   /* 햄버거 버튼 — 데스크톱에서는 숨김 */
   .hamburger-btn { display: none; background: none; border: none; color: #fff; font-size: 26px; cursor: pointer; padding: 4px 8px; line-height: 1; }
   .router-link-active:not(.logo-link) { color: #00c6ff !important; font-weight: bold; }
-  .hero { text-align: center; padding: 60px 20px 45px 20px; background: radial-gradient(circle at top, rgba(99, 102, 241, 0.2) 0%, rgba(11, 15, 25, 0.5) 100%); flex-shrink: 0; }
-  .hero h1 { font-size: 38px; margin-top: 0; margin-bottom: 15px; font-weight: 800; line-height: 1.3; }
-  .hero h1 span { background: linear-gradient(45deg, #00c6ff, #0072ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .hero p { font-size: 16px; color: #9aa4b7; max-width: 580px; margin: 0 auto 25px auto; line-height: 1.5; }
-  .hero .btn-main { text-decoration: none; display: inline-block; padding: 12px 28px; background: linear-gradient(45deg, #ff4e50, #f9d423); color: #000; font-size: 16px; font-weight: bold; border-radius: 50px; box-shadow: 0 4px 15px rgba(255, 78, 80, 0.4); transition: all 0.3s; }
-  .hero .btn-main:hover { transform: scale(1.05); }
-  .services { padding: 40px 40px 80px 40px; max-width: 1400px; margin: 0 auto; border-top: 1px solid rgba(255, 255, 255, 0.08); width: 100%; box-sizing: border-box; flex-shrink: 0; }
-  .services h2 { font-size: 36px; font-weight: 700; margin-bottom: 50px; text-align: center; }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; justify-content: center; }
-
-  .card-link-wrapper { text-decoration: none; color: inherit; display: block; }
-  .card { background-color: #131a26; border-radius: 20px; overflow: hidden; box-shadow: 0 15px 35px rgba(0,0,0,0.5); transition: transform 0.3s, box-shadow 0.3s; border: 1px solid rgba(255, 255, 255, 0.05); display: flex; flex-direction: column; }
-  .card-link-wrapper:hover .card { transform: translateY(-12px); box-shadow: 0 20px 50px rgba(99, 102, 241, 0.3); border-color: rgba(99, 102, 241, 0.5); }
-  .card-image { height: 320px; width: 100%; background-size: cover; background-position: center; position: relative; flex-shrink: 0; }
-  .card-image::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to bottom, transparent 50%, #131a26); }
-  .disney-bg { background-image: url('/disney.png'); }
-  .ghibli-bg { background-image: url('/ghibli.png'); }
-  .cinematic-bg { background-image: url('/cinematic.jpg'); }
-  .card-content { padding: 35px; background-color: #131a26; flex-grow: 1; }
-  .card-content h3 { font-size: 26px; margin: 0 0 15px 0; color: #fff; }
-  .card-content p { color: #9aa4b7; font-size: 16px; line-height: 1.6; margin: 0 0 25px 0; }
-  .card-content .btn-order { display: inline-block; text-decoration: none; color: #00c6ff; font-weight: 600; font-size: 16px; transition: color 0.2s; }
-  .card-link-wrapper:hover .btn-order { color: #0072ff; }
-
   footer { background-color: #060911; padding: 60px 20px; text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.05); margin-top: auto; width: 100%; box-sizing: border-box; flex-shrink: 0; }
   .footer-content h3 { font-size: 18px; color: #fff; margin: 0 0 10px 0; letter-spacing: 1px; }
   .footer-content p { color: #717f96; font-size: 14px; margin-bottom: 25px; }
@@ -260,7 +195,7 @@
   .instagram-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(220, 39, 67, 0.4); }
   .copyright { margin-top: 40px; font-size: 12px; color: #4a5568; }
 
-  @media (max-width: 768px) {
+  @media (max-width: 1050px) {
     header { padding: 15px 20px; }
     header .logo { font-size: 20px; }
 
@@ -290,13 +225,6 @@
     header .nav-buttons .btn { display: block; text-align: center; margin: 6px 0 0 0; padding: 12px; font-size: 15px; }
     .user-welcome { padding: 12px 8px; display: block; }
 
-    .hero { padding: 40px 20px 30px 20px; }
-    .hero h1 { font-size: 26px; }
-    .hero p { font-size: 14px; margin-bottom: 20px; }
-    .services { padding: 50px 20px 60px 20px; }
-    .services h2 { font-size: 26px; margin-bottom: 30px; }
-    .grid { grid-template-columns: 1fr; gap: 20px; }
-    .card-image { height: 220px; }
     footer { padding: 40px 20px; }
   }
 
@@ -325,7 +253,7 @@
   .popup-close-text { background: none; border: none; color: #717f96; font-size: 13px; cursor: pointer; transition: color 0.2s; }
   .popup-close-text:hover { color: #fff; }
 
-  @media (max-width: 768px) {
+  @media (max-width: 1050px) {
     .popup-box { max-width: 340px; }
     .popup-image img { height: 180px; }
     .popup-text h3 { font-size: 18px; }

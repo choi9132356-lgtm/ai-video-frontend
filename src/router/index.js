@@ -17,6 +17,11 @@ const router = createRouter({
       component: () => import('../views/ShowcaseView.vue')
     },
     {
+      path: '/production-samples',
+      name: 'production-samples',
+      component: () => import('../views/ProductionSamplesView.vue')
+    },
+    {
       path: '/process',
       name: 'process',
       component: () => import('../views/ProcessView.vue')
@@ -30,6 +35,11 @@ const router = createRouter({
       path: '/order',
       name: 'order',
       component: () => import('../views/OrderView.vue')
+    },
+    {
+      path: '/invitation',
+      name: 'invitation',
+      component: () => import('../views/InvitationView.vue')
     },
     {
       path: '/login',

@@ -19,8 +19,8 @@
         <!-- 메이슨리 갤러리 -->
         <div v-if="filteredItems.length" class="masonry">
             <div
-                v-for="(item, idx) in filteredItems"
-                :key="idx"
+                v-for="item in filteredItems"
+                :key="item.src"
                 class="masonry-item"
                 @click="openLightbox(item)"
             >
@@ -50,6 +50,8 @@
 </template>
 
 <script>
+    import { weddingScenes } from '../data/weddingScenes.js'
+
     export default {
       name: 'GalleryView',
       data() {
@@ -59,6 +61,11 @@
           // 🖼️ 작업물 목록 — 새 이미지는 public/gallery/ 에 넣고 아래에 한 줄 추가하세요.
           //    src 는 public 폴더 기준 절대경로('/gallery/파일명')로 작성합니다.
           items: [
+            ...weddingScenes.map(([file, title]) => ({
+              src: `/wedding-film/${file}`,
+              title,
+              category: '디즈니'
+            })),
             { src: '/gallery/disney_1.jpeg', title: '디즈니 스타일 1', category: '디즈니' },
             { src: '/gallery/disney_2.jpeg', title: '디즈니 스타일 2', category: '디즈니' },
             { src: '/gallery/disney_3.jpeg', title: '디즈니 스타일 3', category: '디즈니' },
