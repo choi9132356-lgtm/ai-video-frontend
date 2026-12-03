@@ -12,25 +12,23 @@
                 v-for="cat in categories"
                 :key="cat"
                 :class="['filter-btn', { active: currentCat === cat }]"
-                @click="currentCat = cat"
+                :aria-pressed="currentCat === cat"
+                @click="selectCategory(cat)"
             >{{ cat }}</button>
         </div>
 
-        <!-- 메이슨리 갤러리 -->
-        <div v-if="filteredItems.length" class="masonry">
-            <div
-                v-for="item in filteredItems"
-                :key="item.src"
-                class="masonry-item"
-                @click="openLightbox(item)"
-            >
-                <img :src="item.src" :alt="item.title" loading="lazy" />
-                <div class="item-overlay">
-                    <span class="item-title">{{ item.title }}</span>
-                    <span class="item-cat">{{ item.category }}</span>
-                </div>
+        <section v-if="activeItem" class="gallery-carousel" aria-label="갤러리 이미지"
+            @keydown.left.prevent="move(-1)" @keydown.right.prevent="move(1)">
+            <button type="button" class="gallery-image" :aria-label="activeItem.title + ' 크게 보기'"
+                @click="openLightbox(activeItem)">
+                <img :src="activeItem.src" :alt="activeItem.title" draggable="false" />
+            </button>
+            <div class="gallery-controls">
+                <button type="button" aria-label="이전 이미지" :disabled="filteredItems.length < 2" @click="move(-1)">←</button>
+                <span aria-live="polite">{{ activeItem.title }} · {{ activeIndex + 1 }} / {{ filteredItems.length }}</span>
+                <button type="button" aria-label="다음 이미지" :disabled="filteredItems.length < 2" @click="move(1)">→</button>
             </div>
-        </div>
+        </section>
         <div v-else class="empty-state">
             아직 등록된 작업물이 없습니다. 🖼️
         </div>
@@ -57,6 +55,7 @@
       data() {
         return {
           currentCat: '전체',
+          activeIndex: 0,
           selected: null,
           // 🖼️ 작업물 목록 — 새 이미지는 public/gallery/ 에 넣고 아래에 한 줄 추가하세요.
           //    src 는 public 폴더 기준 절대경로('/gallery/파일명')로 작성합니다.
@@ -127,9 +126,22 @@
         filteredItems() {
           if (this.currentCat === '전체') return this.items;
           return this.items.filter(i => i.category === this.currentCat);
+        },
+        activeItem() {
+          return this.filteredItems[this.activeIndex];
         }
       },
       methods: {
+        selectCategory(category) {
+          if (this.currentCat === category) return;
+          this.currentCat = category;
+          this.activeIndex = 0;
+        },
+        move(step) {
+          const count = this.filteredItems.length;
+          if (count < 2) return;
+          this.activeIndex = (this.activeIndex + step + count) % count;
+        },
         openLightbox(item) {
           this.selected = item;
           document.body.style.overflow = 'hidden';
@@ -156,44 +168,32 @@
     .gallery-header { text-align: center; margin-bottom: 40px; }
     .gallery-header .eyebrow {
       display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: 0.1em;
-      color: #00c6ff; background: rgba(0,198,255,0.1); border: 1px solid rgba(0,198,255,0.25);
+      color: #8f3e55; background: #fae6e8; border: 1px solid #e9c1c8;
       padding: 6px 16px; border-radius: 50px; margin-bottom: 18px;
     }
     .gallery-header h2 { font-size: 34px; font-weight: 800; margin-bottom: 14px; }
-    .gallery-header h2 span { background: linear-gradient(45deg, #00c6ff, #0072ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .gallery-header p { color: #9aa4b7; font-size: 15px; max-width: 520px; margin: 0 auto; line-height: 1.6; }
+    .gallery-header h2 span { background: #8f3e55; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .gallery-header p { color: #695157; font-size: 15px; max-width: 520px; margin: 0 auto; line-height: 1.6; }
 
     /* 카테고리 필터 */
     .filter-group { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 36px; }
     .filter-btn {
-      background: #131a26; color: #9aa4b7; border: 1px solid rgba(255,255,255,0.08);
+      background: #fffdfb; color: #695157; border: 1px solid #ead7d2;
       padding: 9px 20px; border-radius: 50px; font-size: 14px; font-weight: 600; cursor: pointer;
       transition: all 0.2s;
     }
-    .filter-btn:hover { color: #fff; border-color: rgba(0,198,255,0.4); }
-    .filter-btn.active { background: linear-gradient(45deg, #00c6ff, #0072ff); color: #fff; border-color: transparent; }
+    .filter-btn:hover { color: #8f3e55; border-color: #b76e80; }
+    .filter-btn.active { background: #8f3e55; color: #fff; border-color: transparent; }
 
-    /* 메이슨리 (CSS columns) */
-    .masonry { column-count: 3; column-gap: 18px; }
-    .masonry-item {
-      break-inside: avoid; margin-bottom: 18px; position: relative;
-      border-radius: 16px; overflow: hidden; cursor: pointer;
-      border: 1px solid rgba(255,255,255,0.06); background: #131a26;
-      transition: transform 0.25s, box-shadow 0.25s;
-    }
-    .masonry-item img { width: 100%; display: block; }
-    .masonry-item:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.5); }
-    .item-overlay {
-      position: absolute; left: 0; right: 0; bottom: 0;
-      padding: 30px 16px 14px; display: flex; flex-direction: column; gap: 2px;
-      background: linear-gradient(to top, rgba(11,15,25,0.9), transparent);
-      opacity: 0; transition: opacity 0.25s;
-    }
-    .masonry-item:hover .item-overlay { opacity: 1; }
-    .item-title { color: #fff; font-size: 15px; font-weight: 700; }
-    .item-cat { color: #00c6ff; font-size: 12px; font-weight: 600; }
+    .gallery-carousel { max-width: 58rem; margin: 0 auto; }
+    .gallery-image { display: block; width: 100%; padding: 0; border: 1px solid #ead7d2; border-radius: 16px; overflow: hidden; background: #fffdfb; cursor: zoom-in; }
+    .gallery-image img { display: block; width: 100%; height: clamp(210px, 62vh, 640px); object-fit: contain; }
+    .gallery-controls { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 12px; max-width: 32rem; margin: 16px auto 0; text-align: center; }
+    .gallery-controls button { width: 44px; height: 44px; border: 1px solid #d6b2ba; border-radius: 50%; color: #70384a; background: #fffdfb; font-size: 20px; cursor: pointer; }
+    .gallery-controls button:hover:not(:disabled) { background: #f8e0df; color: #502e38; }
+    .gallery-controls button:disabled { opacity: 0.4; cursor: default; }
 
-    .empty-state { text-align: center; color: #9aa4b7; padding: 80px 20px; font-size: 16px; }
+    .empty-state { text-align: center; color: #695157; padding: 80px 20px; font-size: 16px; }
 
     /* 라이트박스 */
     .lightbox {
@@ -207,13 +207,11 @@
     }
     .lb-content { max-width: 90vw; max-height: 88vh; text-align: center; }
     .lb-content img { max-width: 100%; max-height: 78vh; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
-    .lb-info { margin-top: 16px; }
+    .lb-info { color: #fff; margin-top: 16px; }
     .lb-info h3 { color: #fff; font-size: 20px; margin: 0 0 6px; }
-    .lb-cat { color: #00c6ff; font-size: 13px; font-weight: 600; }
+    .lb-cat { color: #8f3e55; font-size: 13px; font-weight: 600; }
 
-    @media (max-width: 900px) { .masonry { column-count: 2; } }
     @media (max-width: 560px) {
-      .masonry { column-count: 1; }
       .gallery-header h2 { font-size: 26px; }
     }
 </style>

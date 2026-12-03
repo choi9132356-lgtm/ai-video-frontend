@@ -108,11 +108,11 @@
     }
 
     .login-box {
-      background-color: #131a26;
+      background-color: var(--studio-surface);
       border-radius: 20px;
       padding: 45px 40px;
-      box-shadow: 0 15px 35px rgba(0,0,0,0.5);
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: 0 14px 32px rgba(98, 49, 55, 0.09);
+      border: 1px solid var(--studio-border);
     }
 
     .login-box h2 {
@@ -127,7 +127,7 @@
 
     .subtitle {
       text-align: center;
-      color: #717f96;
+      color: var(--studio-muted);
       font-size: 14px;
       margin-bottom: 40px;
     }
@@ -141,17 +141,17 @@
       font-size: 14px;
       font-weight: 600;
       margin-bottom: 10px;
-      color: #9aa4b7;
+      color: var(--studio-muted);
     }
 
     input[type="email"],
     input[type="password"] {
       width: 100%;
       padding: 14px;
-      background-color: #0b0f19;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background-color: var(--studio-soft);
+      border: 1px solid var(--studio-border);
       border-radius: 10px;
-      color: white;
+      color: var(--studio-ink);
       font-size: 15px;
       font-family: inherit;
       box-sizing: border-box;
@@ -167,7 +167,7 @@
     .btn-login-submit {
       width: 100%;
       padding: 16px;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* 보라빛 네온 버튼 */
+      background: linear-gradient(135deg, var(--studio-accent) 0%, var(--studio-accent) 100%); /* 보라빛 네온 버튼 */
       color: white;
       border: none;
       border-radius: 12px;
@@ -187,18 +187,18 @@
     .login-footer {
       margin-top: 35px;
       text-align: center;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      border-top: 1px solid var(--studio-border);
       padding-top: 25px;
     }
 
     .login-footer p {
       margin: 0 0 8px 0;
       font-size: 14px;
-      color: #64748b;
+      color: var(--studio-muted);
     }
 
     .link-signup {
-      color: #00c6ff;
+      color: var(--studio-accent);
       text-decoration: none;
       font-size: 14px;
       font-weight: 600;
@@ -206,7 +206,7 @@
     }
 
     .link-signup:hover {
-      color: #0072ff;
+      color: var(--studio-accent);
     }
 
     /* 모바일 반응형 처리 */

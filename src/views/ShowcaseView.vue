@@ -112,13 +112,13 @@
       margin-top: 0;
       margin-bottom: 12px;
       font-weight: 700;
-      background: linear-gradient(45deg, #00c6ff, #0072ff);
+      background: linear-gradient(45deg, var(--studio-accent), var(--studio-accent));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .subtitle {
-      color: #717f96;
+      color: var(--studio-muted);
       font-size: 15px;
       margin: 0;
     }
@@ -131,9 +131,9 @@
     }
 
     .tab-btn {
-      background-color: #131a26;
-      color: #9aa4b7;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background-color: var(--studio-surface);
+      color: var(--studio-muted);
+      border: 1px solid var(--studio-border);
       padding: 14px 28px;
       font-size: 15px;
       font-weight: bold;
@@ -144,16 +144,16 @@
     }
 
     .tab-btn:hover {
-      color: #fff;
-      border-color: rgba(0, 198, 255, 0.5);
-      background-color: #1a2333;
+      color: var(--studio-ink);
+      border-color: rgba(143, 62, 85, 0.5);
+      background-color: var(--studio-tint);
     }
 
     .tab-btn.active {
-      background: linear-gradient(45deg, #00c6ff, #0072ff);
+      background: linear-gradient(45deg, var(--studio-accent), var(--studio-accent));
       color: #fff;
       border-color: transparent;
-      box-shadow: 0 6px 20px rgba(0, 198, 255, 0.4);
+      box-shadow: 0 6px 20px rgba(143, 62, 85, 0.4);
       transform: translateY(-2px);
     }
 
@@ -162,10 +162,10 @@
     }
 
     .video-card {
-      background-color: #131a26;
+      background-color: var(--studio-surface);
       border-radius: 20px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--studio-border);
       box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
     }
 
@@ -174,7 +174,7 @@
       width: 100%;
       padding-top: 56.25%; /* 16:9 */
       overflow: hidden;
-      background-color: #0b0f19;
+      background-color: var(--studio-soft);
     }
 
     .showcase-video {
@@ -194,9 +194,9 @@
     }
 
     .badge-style {
-      background: rgba(0, 198, 255, 0.15);
-      color: #00c6ff;
-      border: 1px solid rgba(0, 198, 255, 0.3);
+      background: rgba(143, 62, 85, 0.15);
+      color: var(--studio-accent);
+      border: 1px solid rgba(143, 62, 85, 0.3);
       padding: 6px 14px;
       border-radius: 20px;
       font-size: 11px;
@@ -212,21 +212,21 @@
     .video-info h3 {
       margin: 0 0 16px 0;
       font-size: 22px;
-      color: #fff;
+      color: var(--studio-ink);
       font-weight: 600;
     }
 
     .prompt-box {
-      background-color: #0b0f19;
+      background-color: var(--studio-soft);
       border-radius: 10px;
       padding: 15px 18px;
-      border: 1px solid rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--studio-border);
     }
 
     .prompt-label {
       display: block;
       font-size: 11px;
-      color: #00c6ff;
+      color: var(--studio-accent);
       font-weight: bold;
       margin-bottom: 8px;
       text-transform: uppercase;
@@ -235,7 +235,7 @@
 
     .prompt-text {
       margin: 0;
-      color: #9aa4b7;
+      color: var(--studio-muted);
       font-size: 13.5px;
       line-height: 1.6;
       font-style: italic;

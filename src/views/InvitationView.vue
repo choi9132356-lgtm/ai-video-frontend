@@ -42,23 +42,39 @@ function move(step) {
         카카오톡으로 청첩장 주문 문의
       </a>
     </div>
-    <section class="invitation-gallery" aria-labelledby="invitation-gallery-title">
-      <h2 id="invitation-gallery-title">청첩장 화면 미리보기</h2>
-      <div class="gallery-controls">
-        <button type="button" @click="move(-1)" aria-label="이전 화면">←</button>
-        <span aria-live="polite">{{ current.label }} · {{ index + 1 }} / {{ screens.length }}</span>
-        <button type="button" @click="move(1)" aria-label="다음 화면">→</button>
-      </div>
-      <a class="screen-link" :href="imageUrl" target="_blank" rel="noopener noreferrer" :aria-label="current.label + ' 이미지 크게 보기'">
-        <img :src="imageUrl" :alt="current.label" />
-      </a>
-    </section>
+    <div class="invitation-previews">
+      <section class="invitation-gallery" aria-labelledby="invitation-gallery-title">
+        <h2 id="invitation-gallery-title">청첩장 화면 미리보기</h2>
+        <div class="gallery-controls">
+          <button type="button" @click="move(-1)" aria-label="이전 화면">←</button>
+          <span aria-live="polite">{{ current.label }} · {{ index + 1 }} / {{ screens.length }}</span>
+          <button type="button" @click="move(1)" aria-label="다음 화면">→</button>
+        </div>
+        <a class="screen-link" :href="imageUrl" target="_blank" rel="noopener noreferrer" :aria-label="current.label + ' 이미지 크게 보기'">
+          <img :src="imageUrl" :alt="current.label" />
+        </a>
+      </section>
+      <section class="invitation-gallery" aria-labelledby="invitation-video-title">
+        <h2 id="invitation-video-title">영상 미리보기</h2>
+        <video
+          class="invitation-video"
+          aria-label="모바일 청첩장 애니메이션"
+          controls
+          playsinline
+          preload="none"
+          poster="/invitation/animation-poster.jpg"
+        >
+          <source src="/invitation/animation-preview.mp4" type="video/mp4" />
+          <a href="/invitation/animation-preview.mp4">청첩장 애니메이션 열기</a>
+        </video>
+      </section>
+    </div>
   </main>
 </template>
 
 <style scoped>
 .invitation-page {
-  max-width: 44rem;
+  max-width: 72rem;
   margin: 0 auto;
   padding: clamp(3rem, 8vw, 6rem) 1.5rem;
   text-align: center;
@@ -96,15 +112,34 @@ p {
   text-decoration: none;
 }
 
-.invitation-gallery {
+.invitation-previews {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
   margin-top: 3.5rem;
+}
+
+.invitation-gallery {
+  min-width: 0;
   padding: 1.5rem 1rem;
   border-radius: 20px;
-  background: #211d1c;
+  background: #fffdfb; border: 1px solid #ead7d2;
 }
 
 .invitation-gallery h2 {
   margin: 0 0 1rem;
+}
+
+.invitation-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  background: #111;
+}
+
+@media (max-width: 700px) {
+  .invitation-previews { grid-template-columns: minmax(0, 1fr); }
 }
 
 .gallery-controls {
@@ -121,7 +156,7 @@ p {
   border: 1px solid #ad9386;
   border-radius: 50%;
   background: transparent;
-  color: #fff6e9;
+  color: #70384a;
   font-size: 1.2rem;
   cursor: pointer;
 }
@@ -141,8 +176,8 @@ p {
 }
 
 .contact-link {
-  background: #fbb474;
-  color: #18121f;
+  background: #8f3e55;
+  color: #fff;
 }
 
 .sample-link {

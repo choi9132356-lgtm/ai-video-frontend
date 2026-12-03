@@ -63,12 +63,12 @@
     .process-header { text-align: center; margin-bottom: 55px; }
     .process-header .eyebrow {
       display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: 0.1em;
-      color: #00c6ff; background: rgba(0,198,255,0.1); border: 1px solid rgba(0,198,255,0.25);
+      color: var(--studio-accent); background: rgba(143, 62, 85, 0.1); border: 1px solid rgba(143, 62, 85, 0.25);
       padding: 6px 16px; border-radius: 50px; margin-bottom: 18px;
     }
     .process-header h2 { font-size: 34px; font-weight: 800; margin-bottom: 14px; line-height: 1.3; }
-    .process-header h2 span { background: linear-gradient(45deg, #00c6ff, #0072ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .process-header p { color: #9aa4b7; font-size: 15px; max-width: 520px; margin: 0 auto; line-height: 1.6; }
+    .process-header h2 span { background: linear-gradient(45deg, var(--studio-accent), var(--studio-accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .process-header p { color: #695157; font-size: 15px; max-width: 520px; margin: 0 auto; line-height: 1.6; }
 
     .timeline { }
 
@@ -81,13 +81,13 @@
       font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 8px; color: #000;
     }
     .phase-1 .chip { background: linear-gradient(45deg, #ff4e50, #f9d423); }
-    .phase-2 .chip { background: linear-gradient(45deg, #00c6ff, #0072ff); color:#fff; }
-    .phase-3 .chip { background: linear-gradient(135deg, #667eea, #764ba2); color:#fff; }
+    .phase-2 .chip { background: linear-gradient(45deg, var(--studio-accent), var(--studio-accent)); color:#fff; }
+    .phase-3 .chip { background: linear-gradient(135deg, var(--studio-accent), var(--studio-accent)); color:#fff; }
 
     .steps { position: relative; padding-left: 52px; }
     .steps::before {
       content: ''; position: absolute; left: 19px; top: 8px; bottom: 8px; width: 2px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.25), rgba(255,255,255,0.06));
+      background: linear-gradient(180deg, var(--studio-border), var(--studio-border));
     }
     .step { position: relative; margin-bottom: 18px; }
     .step:last-child { margin-bottom: 0; }
@@ -95,21 +95,22 @@
       position: absolute; left: -52px; top: 0;
       width: 40px; height: 40px; border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 15px; color: #fff;
-      background: #131a26; border: 2px solid rgba(255,255,255,0.15); z-index: 2;
+      font-weight: 800; font-size: 15px; color: var(--studio-ink);
+      background: var(--studio-surface); border: 2px solid var(--studio-border); z-index: 2;
     }
-    .phase-1 .step .num { border-color: #f9d423; }
-    .phase-2 .step .num { border-color: #00c6ff; }
+    .phase-1 .step .num { border-color: #7b541b; }
+    .phase-2 .step .num { border-color: var(--studio-accent); }
     .phase-3 .step .num { border-color: #a78bfa; }
-    .step .box {
-      background: #131a26; border: 1px solid rgba(255,255,255,0.06);
+    .step .box { color: var(--studio-ink);
+      background: var(--studio-surface); border: 1px solid var(--studio-border);
       border-radius: 14px; padding: 16px 20px; transition: all 0.2s ease;
     }
-    .step .box:hover { transform: translateX(4px); border-color: rgba(0,198,255,0.35); box-shadow: 0 8px 24px rgba(0,0,0,0.35); }
+    .step .box:hover { transform: translateX(4px); border-color: rgba(143, 62, 85, 0.35); box-shadow: 0 8px 24px rgba(0,0,0,0.35); }
     .step .box h4 { font-size: 15.5px; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
-    .step .box p { font-size: 13.5px; color: #9aa4b7; line-height: 1.55; }
-    .step.highlight .box { background: linear-gradient(135deg, rgba(255,78,80,0.12), rgba(249,212,35,0.06)); border-color: rgba(249,212,35,0.4); }
-    .step .tag { display:inline-block; font-size:11px; font-weight:700; color:#f9d423; background:rgba(249,212,35,0.12); padding:2px 8px; border-radius:6px; margin-left:6px; }
+    .step .box p { font-size: 13.5px; color: var(--studio-muted); line-height: 1.55; }
+    .step.highlight .box p { color: #695157; }
+    .step.highlight .box { color: #36272a; background: linear-gradient(135deg, rgba(255,78,80,0.12), rgba(249,212,35,0.06)); border-color: rgba(249,212,35,0.4); }
+    .step .tag { display:inline-block; font-size:11px; font-weight:700; color: #7b541b; background:rgba(249,212,35,0.12); padding:2px 8px; border-radius:6px; margin-left:6px; }
 
     .process-cta { text-align: center; margin-top: 55px; }
     .btn-cta {

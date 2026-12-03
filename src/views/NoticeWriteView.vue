@@ -175,21 +175,21 @@ export default {
 .notice-write-page { padding: 40px 20px 80px; min-height: 80vh; }
 .notice-write-container { max-width: 700px; margin: 0 auto; }
 
-.back-link { display: inline-block; text-decoration: none; color: #9aa4b7; font-size: 14px; margin-bottom: 24px; transition: color 0.2s; }
-.back-link:hover { color: #fff; }
+.back-link { display: inline-block; text-decoration: none; color: var(--studio-muted); font-size: 14px; margin-bottom: 24px; transition: color 0.2s; }
+.back-link:hover { color: var(--studio-ink); }
 
-h1 { font-size: 24px; color: #fff; margin-bottom: 30px; }
+h1 { font-size: 24px; color: var(--studio-ink); margin-bottom: 30px; }
 
 .write-form { display: flex; flex-direction: column; gap: 24px; }
 
 .form-group { display: flex; flex-direction: column; gap: 8px; }
-.form-group label { font-size: 14px; color: #9aa4b7; font-weight: 600; }
+.form-group label { font-size: 14px; color: var(--studio-muted); font-weight: 600; }
 .form-group input,
 .form-group select,
-.form-group textarea { padding: 12px 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; color: #fff; font-size: 14px; transition: border-color 0.2s; outline: none; }
+.form-group textarea { padding: 12px 16px; background: var(--studio-border); border: 1px solid var(--studio-border); border-radius: 10px; color: var(--studio-ink); font-size: 14px; transition: border-color 0.2s; outline: none; }
 .form-group input:focus,
 .form-group select:focus,
-.form-group textarea:focus { border-color: #667eea; }
+.form-group textarea:focus { border-color: var(--studio-accent); }
 .form-group select { cursor: pointer; }
 .form-group textarea { resize: vertical; min-height: 200px; font-family: inherit; line-height: 1.6; }
 
@@ -200,19 +200,19 @@ h1 { font-size: 24px; color: #fff; margin-bottom: 30px; }
 
 .file-upload-area { position: relative; }
 .file-upload-area input[type="file"] { position: absolute; width: 0; height: 0; opacity: 0; }
-.file-upload-label { display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; background: rgba(255,255,255,0.06); border: 1px dashed rgba(255,255,255,0.25); border-radius: 10px; color: #9aa4b7; font-size: 14px; cursor: pointer; transition: all 0.2s; }
-.file-upload-label:hover { background: rgba(255,255,255,0.1); border-color: #667eea; color: #fff; }
+.file-upload-label { display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; background: var(--studio-border); border: 1px dashed var(--studio-border); border-radius: 10px; color: var(--studio-muted); font-size: 14px; cursor: pointer; transition: all 0.2s; }
+.file-upload-label:hover { background: var(--studio-border); border-color: var(--studio-accent); color: var(--studio-ink); }
 
 .checkbox-group { flex-direction: row; }
-.checkbox-label { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #d1d5db; cursor: pointer; }
-.checkbox-label input { accent-color: #667eea; width: 16px; height: 16px; }
+.checkbox-label { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--studio-ink); cursor: pointer; }
+.checkbox-label input { accent-color: var(--studio-accent); width: 16px; height: 16px; }
 
 .form-actions { display: flex; gap: 12px; margin-top: 10px; }
-.btn-submit { padding: 12px 28px; background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; transition: transform 0.2s; }
+.btn-submit { padding: 12px 28px; background: linear-gradient(135deg, var(--studio-accent), var(--studio-accent)); color: #fff; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; transition: transform 0.2s; }
 .btn-submit:hover:not(:disabled) { transform: scale(1.02); }
 .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
-.btn-cancel { display: flex; align-items: center; text-decoration: none; padding: 12px 24px; background: rgba(255,255,255,0.06); color: #9aa4b7; border-radius: 10px; font-size: 14px; transition: background 0.2s; }
-.btn-cancel:hover { background: rgba(255,255,255,0.1); }
+.btn-cancel { display: flex; align-items: center; text-decoration: none; padding: 12px 24px; background: var(--studio-border); color: var(--studio-muted); border-radius: 10px; font-size: 14px; transition: background 0.2s; }
+.btn-cancel:hover { background: var(--studio-border); }
 
 @media (max-width: 768px) {
   h1 { font-size: 20px; }

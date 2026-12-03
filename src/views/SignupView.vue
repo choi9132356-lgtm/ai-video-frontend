@@ -240,7 +240,7 @@
         gap: 10px;
     }
     .btn-check-id {
-        background-color: #00c6ff;
+        background-color: var(--studio-accent);
         color: #000;
         border: none;
         border-radius: 10px;
@@ -251,7 +251,7 @@
         transition: background-color 0.2s;
     }
     .btn-check-id:hover {
-        background-color: #0072ff;
+        background-color: var(--studio-accent);
         color: #fff;
     }
     .check-msg {
@@ -268,18 +268,18 @@
 
     /* 봉준님이 올려주신 예쁜 원래 스타일 코드가 그대로 유지됩니다. */
     .signup-container { padding: 60px 20px; max-width: 500px; margin: 0 auto; width: 100%; box-sizing: border-box; }
-    .signup-box { background-color: #131a26; border-radius: 20px; padding: 45px 40px; box-shadow: 0 15px 35px rgba(0,0,0,0.5); border: 1px solid rgba(255, 255, 255, 0.05); }
-    .signup-box h2 { font-size: 28px; margin-top: 0; margin-bottom: 10px; text-align: center; background: linear-gradient(45deg, #00c6ff, #0072ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .subtitle { text-align: center; color: #717f96; font-size: 14px; margin-bottom: 40px; }
+    .signup-box { background-color: var(--studio-surface); border-radius: 20px; padding: 45px 40px; box-shadow: 0 14px 32px rgba(98, 49, 55, 0.09); border: 1px solid var(--studio-border); }
+    .signup-box h2 { font-size: 28px; margin-top: 0; margin-bottom: 10px; text-align: center; background: linear-gradient(45deg, var(--studio-accent), var(--studio-accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .subtitle { text-align: center; color: var(--studio-muted); font-size: 14px; margin-bottom: 40px; }
     .form-group { margin-bottom: 22px; }
-    .form-group label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; color: #9aa4b7; }
-    input[type="text"], input[type="email"], input[type="tel"], input[type="password"] { width: 100%; padding: 14px; background-color: #0b0f19; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; color: white; font-size: 15px; font-family: inherit; box-sizing: border-box; transition: border-color 0.3s, box-shadow 0.3s; }
-    input:focus { outline: none; border-color: #00c6ff; box-shadow: 0 0 10px rgba(0, 198, 255, 0.2); }
+    .form-group label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(--studio-muted); }
+    input[type="text"], input[type="email"], input[type="tel"], input[type="password"] { width: 100%; padding: 14px; background-color: var(--studio-soft); border: 1px solid var(--studio-border); border-radius: 10px; color: var(--studio-ink); font-size: 15px; font-family: inherit; box-sizing: border-box; transition: border-color 0.3s, box-shadow 0.3s; }
+    input:focus { outline: none; border-color: var(--studio-accent); box-shadow: 0 0 10px rgba(143, 62, 85, 0.2); }
     .btn-signup-submit { width: 100%; padding: 16px; background: linear-gradient(45deg, #ff4e50, #f9d423); color: #000; border: none; border-radius: 12px; font-size: 16px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 15px rgba(255, 78, 80, 0.3); transition: transform 0.2s, box-shadow 0.2s; margin-top: 15px; }
     .btn-signup-submit:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255, 78, 80, 0.5); }
-    .signup-footer { margin-top: 35px; text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 25px; }
-    .signup-footer p { margin: 0 0 8px 0; font-size: 14px; color: #64748b; }
-    .link-login { color: #00c6ff; text-decoration: none; font-size: 14px; font-weight: 600; transition: color 0.2s; }
-    .link-login:hover { color: #0072ff; }
+    .signup-footer { margin-top: 35px; text-align: center; border-top: 1px solid var(--studio-border); padding-top: 25px; }
+    .signup-footer p { margin: 0 0 8px 0; font-size: 14px; color: var(--studio-muted); }
+    .link-login { color: var(--studio-accent); text-decoration: none; font-size: 14px; font-weight: 600; transition: color 0.2s; }
+    .link-login:hover { color: var(--studio-accent); }
     @media (max-width: 768px) { .signup-box { padding: 30px 20px; } .signup-box h2 { font-size: 24px; } }
 </style>

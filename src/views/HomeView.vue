@@ -35,7 +35,7 @@ function move(step) {
       </Transition>
       <div class="hero-copy">
         <h1>우리의 이야기를<br />한 편의 영화로.</h1>
-        <p>두 사람의 사진과 이야기를 담아 결혼식에서 함께 볼 AI 식전영상을 만듭니다.</p>
+        <p>식전영상부터 프로포즈, 환갑 축하 영상까지. 소중한 사람과의 이야기를 디즈니 스타일 애니메이션으로 만듭니다.</p>
         <div class="hero-actions">
           <RouterLink class="studio-button" to="/showcase">영상 샘플 보기 ↗</RouterLink>
           <RouterLink
@@ -93,7 +93,7 @@ function move(step) {
   justify-content: end;
   overflow: hidden;
   border-radius: 24px;
-  background: #232121;
+  background: #493a37; color: #fff;
 }
 .studio-hero::after {
   content: '';
@@ -120,13 +120,13 @@ function move(step) {
 .studio-section { max-width: 84rem; margin: clamp(44px, 7vw, 100px) auto; }
 .studio-section h2 { margin: 0 0 18px; font-size: clamp(1.6rem, 4vw, 2.5rem); letter-spacing: -0.05em; }
 .style-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.style-tile { overflow: hidden; border: 1px solid #ffffff24; border-radius: 14px; background: #1e1e22; color: white; text-decoration: none; }
+.style-tile { overflow: hidden; border: 1px solid #ead7d2; border-radius: 14px; background: #fffdfb; color: #502e38; text-decoration: none; }
 .style-tile img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
 .style-tile > span { display: flex; justify-content: space-between; padding: 16px; }
-.style-tile:hover { border-color: #f8e9d5; }
-.invitation-feature { display: grid; grid-template-columns: 1fr minmax(160px, 28%); align-items: center; gap: clamp(20px, 5vw, 64px); padding: clamp(24px, 5vw, 60px); border-radius: 16px; background: #e7d5c6; color: #261e1b; }
+.style-tile:hover { border-color: #b76e80; }
+.invitation-feature { display: grid; grid-template-columns: 1fr minmax(160px, 28%); align-items: center; gap: clamp(20px, 5vw, 64px); padding: clamp(24px, 5vw, 60px); border-radius: 16px; background: #f8e0df; color: #502e38; }
 .invitation-feature h2, .invitation-feature p { margin: 0; }
-.invitation-feature .studio-button { margin-top: 16px; background: #261e1b; color: white; border-color: #261e1b; }
+.invitation-feature .studio-button { margin-top: 16px; background: #8f3e55; color: white; border-color: #8f3e55; }
 .invitation-cover { display: block; width: min(100%, 240px); justify-self: center; }
 .invitation-cover img { display: block; width: 100%; height: auto; border-radius: 12px; }
 @media (max-width: 640px) {

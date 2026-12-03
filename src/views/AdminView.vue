@@ -209,27 +209,27 @@
 
 <style scoped>
     .admin-container { padding: 40px 20px; max-width: 1400px; margin: 0 auto; width: 100%; box-sizing: border-box; }
-    .admin-box { background-color: #131a26; border-radius: 20px; padding: 30px; box-shadow: 0 15px 35px rgba(0,0,0,0.5); border: 1px solid rgba(255, 255, 255, 0.05); }
-    .admin-box h2 { font-size: 26px; margin-top: 0; margin-bottom: 10px; background: linear-gradient(45deg, #00c6ff, #0072ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .subtitle { color: #717f96; font-size: 14px; margin-bottom: 30px; }
-    .no-data { text-align: center; color: #64748b; padding: 5px 0; font-size: 16px; }
-    .table-wrapper { overflow-x: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); }
-    .admin-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; color: #9aa4b7; background-color: #0b0f19; }
-    .admin-table th { background-color: #1a2333; color: #fff; padding: 15px; font-weight: 600; border-bottom: 2px solid rgba(255,255,255,0.05); }
-    .admin-table td { padding: 15px; border-bottom: 1px solid rgba(255,255,255,0.05); vertical-align: middle; }
-    .text-bold { font-weight: bold; color: #fff; }
+    .admin-box { background-color: var(--studio-surface); border-radius: 20px; padding: 30px; box-shadow: 0 14px 32px rgba(98, 49, 55, 0.09); border: 1px solid var(--studio-border); }
+    .admin-box h2 { font-size: 26px; margin-top: 0; margin-bottom: 10px; background: linear-gradient(45deg, var(--studio-accent), var(--studio-accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .subtitle { color: var(--studio-muted); font-size: 14px; margin-bottom: 30px; }
+    .no-data { text-align: center; color: var(--studio-muted); padding: 5px 0; font-size: 16px; }
+    .table-wrapper { overflow-x: auto; border-radius: 12px; border: 1px solid var(--studio-border); }
+    .admin-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; color: var(--studio-muted); background-color: var(--studio-soft); }
+    .admin-table th { background-color: var(--studio-tint); color: var(--studio-ink); padding: 15px; font-weight: 600; border-bottom: 2px solid var(--studio-border); }
+    .admin-table td { padding: 15px; border-bottom: 1px solid var(--studio-border); vertical-align: middle; }
+    .text-bold { font-weight: bold; color: var(--studio-ink); }
     .badge-id { background: #22c55e20; color: #22c55e; padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: bold; }
     .badge-style { background: #3b82f620; color: #3b82f6; padding: 4px 8px; border-radius: 6px; font-size: 12px; }
     .story-cell { max-width: 250px; }
-    .story-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #cbd5e1; }
+    .story-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--studio-muted); }
     .option-badges { display: flex; gap: 6px; }
-    .opt-on { background: rgba(0, 198, 255, 0.15); color: #00c6ff; padding: 2px 6px; border-radius: 4px; font-size: 11px; }
-    .opt-off { background: rgba(255,255,255,0.05); color: #475569; padding: 2px 6px; border-radius: 4px; font-size: 11px; text-decoration: line-through; }
+    .opt-on { background: rgba(143, 62, 85, 0.15); color: var(--studio-accent); padding: 2px 6px; border-radius: 4px; font-size: 11px; }
+    .opt-off { background: var(--studio-border); color: #475569; padding: 2px 6px; border-radius: 4px; font-size: 11px; text-decoration: line-through; }
     .file-links { display: flex; flex-direction: column; gap: 6px; }
-    .file-item a { color: #f9d423; text-decoration: none; font-size: 13px; font-weight: 500; }
+    .file-item a { color: #7b541b; text-decoration: none; font-size: 13px; font-weight: 500; }
     .file-item a:hover { text-decoration: underline; color: #ffeb3b; }
-    .file-size { color: #64748b; font-size: 11px; margin-left: 4px; }
-    .date-text { font-size: 12px; color: #64748b; }
+    .file-size { color: var(--studio-muted); font-size: 11px; margin-left: 4px; }
+    .date-text { font-size: 12px; color: var(--studio-muted); }
 
     .status-action-box { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; min-width: 160px; }
 
@@ -238,9 +238,9 @@
         border-radius: 20px;
         font-size: 12px;
         font-weight: bold;
-        background-color: #1a2333;
-        color: #fff;
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        background-color: var(--studio-tint);
+        color: var(--studio-ink);
+        border: 1px solid var(--studio-border);
         cursor: pointer;
         outline: none;
         transition: all 0.2s;
@@ -250,9 +250,9 @@
     .admin-status-select.status-processing { background: #3b82f620; color: #3b82f6; border-color: #3b82f640; }
     .admin-status-select.status-completed { background: #22c55e20; color: #22c55e; border-color: #22c55e40; }
     .admin-status-select.status-cancelled { background: #ef444420; color: #ef4444; border-color: #ef444440; }
-    .admin-status-select option { background-color: #0b0f19; color: #fff; }
+    .admin-status-select option { background-color: var(--studio-soft); color: var(--studio-ink); }
 
-    .completed-file-zone { background: rgba(255, 255, 255, 0.03); padding: 6px; border-radius: 8px; border: 1px dashed rgba(255, 255, 255, 0.1); width: 100%; box-sizing: border-box; }
+    .completed-file-zone { background: var(--studio-border); padding: 6px; border-radius: 8px; border: 1px dashed var(--studio-border); width: 100%; box-sizing: border-box; }
 
     .btn-submit-status { background: linear-gradient(135deg, #3b82f6, #2563eb); color: white; border: none; padding: 5px 12px; border-radius: 6px; font-size: 11px; font-weight: bold; cursor: pointer; transition: opacity 0.2s; width: 100%; }
     .btn-submit-status:hover { opacity: 0.9; }
@@ -265,7 +265,7 @@
         max-width: 220px;
     }
     .completed-file-text {
-        color: #00c6ff;
+        color: var(--studio-accent);
         text-decoration: none;
         font-weight: 500;
         margin-left: 4px;
@@ -281,13 +281,13 @@
     .url-input {
         width: 100%;
         padding: 8px 12px;
-        border: 1px solid rgba(255, 255, 255, 0.15);
+        border: 1px solid var(--studio-border);
         border-radius: 8px;
-        background: #1e293b;
-        color: #fff;
+        background: var(--studio-tint);
+        color: var(--studio-ink);
         font-size: 13px;
         margin-top: 8px;
     }
-    .url-input::placeholder { color: #64748b; }
-    .url-input:focus { outline: none; border-color: #00c6ff; }
+    .url-input::placeholder { color: var(--studio-muted); }
+    .url-input:focus { outline: none; border-color: var(--studio-accent); }
 </style>

@@ -85,32 +85,32 @@ export default {
 <style scoped>
 .notice-page { padding: 40px 20px 80px; min-height: 80vh; }
 .notice-container { max-width: 800px; margin: 0 auto; }
-.notice-container h1 { font-size: 28px; color: #fff; margin-bottom: 8px; }
-.subtitle { color: #9aa4b7; font-size: 14px; margin-bottom: 30px; }
+.notice-container h1 { font-size: 28px; color: var(--studio-ink); margin-bottom: 8px; }
+.subtitle { color: var(--studio-muted); font-size: 14px; margin-bottom: 30px; }
 
 .category-tabs { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
-.category-tabs button { padding: 8px 18px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.15); background: transparent; color: #9aa4b7; font-size: 13px; cursor: pointer; transition: all 0.2s; }
-.category-tabs button.active { background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; border-color: transparent; }
+.category-tabs button { padding: 8px 18px; border-radius: 20px; border: 1px solid var(--studio-border); background: transparent; color: var(--studio-muted); font-size: 13px; cursor: pointer; transition: all 0.2s; }
+.category-tabs button.active { background: linear-gradient(135deg, var(--studio-accent), var(--studio-accent)); color: #fff; border-color: transparent; }
 
 .admin-actions { margin-bottom: 20px; }
 .btn-write { display: inline-block; text-decoration: none; padding: 10px 20px; background: linear-gradient(45deg, #ff4e50, #f9d423); color: #000; font-size: 14px; font-weight: bold; border-radius: 8px; transition: transform 0.2s; }
 .btn-write:hover { transform: scale(1.03); }
 
 .notice-list { display: flex; flex-direction: column; gap: 12px; }
-.notice-item { display: block; text-decoration: none; padding: 20px 24px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; transition: all 0.2s; }
-.notice-item:hover { background: rgba(255,255,255,0.08); border-color: rgba(102,126,234,0.4); transform: translateY(-2px); }
+.notice-item { display: block; text-decoration: none; padding: 20px 24px; background: var(--studio-border); border: 1px solid var(--studio-border); border-radius: 12px; transition: all 0.2s; }
+.notice-item:hover { background: var(--studio-border); border-color: rgba(102,126,234,0.4); transform: translateY(-2px); }
 
 .notice-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
 .badge { padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; }
-.badge-notice { background: rgba(102,126,234,0.2); color: #667eea; }
+.badge-notice { background: rgba(102,126,234,0.2); color: var(--studio-accent); }
 .badge-event { background: rgba(255,78,80,0.2); color: #ff4e50; }
-.badge-update { background: rgba(249,212,35,0.2); color: #f9d423; }
-.pin-badge { font-size: 11px; color: #f9d423; }
+.badge-update { background: rgba(249,212,35,0.2); color: #7b541b; }
+.pin-badge { font-size: 11px; color: #7b541b; }
 
-.notice-title { font-size: 16px; color: #fff; margin: 0 0 10px 0; font-weight: 600; }
-.notice-info { display: flex; gap: 16px; font-size: 12px; color: #717f96; }
+.notice-title { font-size: 16px; color: var(--studio-ink); margin: 0 0 10px 0; font-weight: 600; }
+.notice-info { display: flex; gap: 16px; font-size: 12px; color: var(--studio-muted); }
 
-.empty-state { text-align: center; padding: 60px 0; color: #717f96; font-size: 14px; }
+.empty-state { text-align: center; padding: 60px 0; color: var(--studio-muted); font-size: 14px; }
 
 @media (max-width: 768px) {
   .notice-container h1 { font-size: 22px; }
